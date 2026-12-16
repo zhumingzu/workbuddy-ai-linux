@@ -4,17 +4,17 @@
 >
 > Unofficial community tool. Not affiliated with Tencent. No vendor binaries are hosted here.
 
-**WorkBuddy AI** 是腾讯 WorkBuddy 的国际版（官网 <https://www.workbuddy.ai>，包名 `workbuddyai`，桌面项 `Name=WorkBuddy AI`）。官网下载页**默认展示 Windows**；点开"其他版本"后有 **macOS（Apple 芯片 / Intel 芯片）和 Windows** 三个入口，**唯独没有 Linux**。本工具解决一个具体问题：**腾讯 CDN 上其实存在 Linux 构建**，只是官方 Linux 更新接口版本滞后、URL 路径写错、且不提供 SHA-256，导致按官网或官方接口都拿不到最新的 Linux 包。
+**WorkBuddy AI** 是腾讯 WorkBuddy 的国际版（官网 <https://www.workbuddy.ai>，包名 `workbuddyai`，桌面项 `Name=WorkBuddy AI`）。官网只提供 Windows 和 macOS（Apple 芯片 / Intel 芯片）版本的下载入口，没有提供 Linux 版本下载入口。本工具解决一个具体问题：**腾讯 CDN 上其实存在 Linux 构建**，只是官方 Linux 更新接口版本滞后、URL 路径写错、且不提供 SHA-256，导致按官网或官方接口都拿不到最新的 Linux 包。
 
 本项目把"找到真实下载地址"的过程固化成一个脚本：从信息准确的 macOS / Windows 更新接口取最新构建标识，套入 Linux 的命名模板，修正已知的路径错误，再用 HTTP HEAD 验证候选地址，最后可选下载并记录本地哈希基线。
 
-> **macOS / Windows 去哪了？** 它们不需要本工具——官网"其他版本"里直接给出了 dmg / exe（实测 Mac Apple 芯片为 `WorkBuddy-darwin-arm64-<版本>-<hash>.dmg`），更新接口也给了带官方 SHA-256 的准确地址，按官网下载即可。本项目只为官网缺失的那一半（Linux）补位，脚本借用 mac/win 的构建标识，只是把 Linux 的坑填平。
+> **macOS / Windows 去哪了？** 它们不需要本工具——官网直接给出了 dmg / exe（实测 Mac Apple 芯片为 `WorkBuddy-darwin-arm64-<版本>-<hash>.dmg`），更新接口也给了带官方 SHA-256 的准确地址，按官网下载即可。本项目只为官网缺失的那一半（Linux）补位，脚本借用 mac/win 的构建标识，只是把 Linux 的坑填平。
 
 > 网页上传的脚本可能没有可执行位：如遇 `Permission denied`，先执行 `chmod +x find-workbuddy-ai.sh`，或用 `bash find-workbuddy-ai.sh ...` 运行。
 
 ## Why this exists
 
-The international edition of WorkBuddy is branded **WorkBuddy AI** (domain `workbuddy.ai`, package `workbuddyai`, desktop entry `Name=WorkBuddy AI`). Its official download page shows Windows by default and offers macOS (Apple Silicon / Intel) plus Windows under "Other versions" — but **no Linux option**. Yet Linux `.deb` / `.rpm` builds do exist on Tencent's CDN. The problem is that the Linux update feed lags behind, returns a broken URL, and publishes no SHA-256 — so neither the website nor the feed gives you a usable latest Linux installer. This script derives the real URL and verifies it before downloading. macOS and Windows are out of scope here: the website and feed already give accurate URLs (with official SHA-256) for those platforms.
+The international edition of WorkBuddy is branded **WorkBuddy AI** (domain `workbuddy.ai`, package `workbuddyai`, desktop entry `Name=WorkBuddy AI`). Its official download page offers installers for Windows and macOS (Apple Silicon / Intel), but **no Linux build**. Yet Linux `.deb` / `.rpm` builds do exist on Tencent's CDN. The problem is that the Linux update feed lags behind, returns a broken URL, and publishes no SHA-256 — so neither the website nor the feed gives you a usable latest Linux installer. This script derives the real URL and verifies it before downloading. macOS and Windows are out of scope here: the website and feed already give accurate URLs (with official SHA-256) for those platforms.
 
 ## 为什么能这么做
 
