@@ -1,0 +1,25 @@
+DISCLAIMER
+
+This is an independent community project. It is not affiliated with, endorsed
+by, or supported by Tencent.
+
+This repository contains scripts and documentation only. It does not host,
+repackage, modify, or distribute any Tencent binary. The WorkBuddy installer is
+downloaded directly from Tencent's own CDN at the user's request.
+
+WorkBuddy is proprietary software owned by its respective rights holder. The
+MIT license in this repository applies only to the scripts and documentation
+written here, not to WorkBuddy itself.
+
+The update feed is a public service operated by Tencent. Its behavior may change
+without notice. This project makes no guarantee that the derived download URL
+will keep working, that a given build is suitable for your system, or that the
+international Linux package will always share a build hash with the macOS and
+Windows packages. The script verifies candidate URLs with HTTP HEAD before
+downloading, but that is a reachability check, not a security audit.
+
+The international Linux feed currently does not publish a SHA-256 for its
+package. The local SHA-256 recorded by this script is a self-generated baseline
+for future comparison, not an officially attested checksum.
+
+Use at your own risk. Do not report issues with this script to Tencent support.

@@ -1,0 +1,14 @@
+# Downloaded installers and local baselines
+*.deb
+*.rpm
+*.baseline.txt
+
+# Downloader artifacts
+*.aria2
+*.aria2.*
+
+# Editor / OS files
+.DS_Store
+*.swp
+.idea/
+.vscode/
