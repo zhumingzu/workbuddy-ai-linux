@@ -8,6 +8,8 @@
 
 本项目把"找到真实下载地址"的过程固化成一个脚本：从信息准确的 macOS / Windows 更新接口取最新构建标识，套入 Linux 的命名模板，修正已知的路径错误，再用 HTTP HEAD 验证候选地址，最后可选下载并记录本地哈希基线。
 
+> 网页上传的脚本可能没有可执行位：如遇 `Permission denied`，先执行 `chmod +x find-workbuddy-ai.sh`，或用 `bash find-workbuddy-ai.sh ...` 运行。
+
 ## Why this exists
 
 The international edition of WorkBuddy is branded **WorkBuddy AI** (domain `workbuddy.ai`, package `workbuddyai`, desktop entry `Name=WorkBuddy AI`). Its official download page lists Windows only, yet Linux `.deb` / `.rpm` builds do exist on Tencent's CDN. The problem is that the Linux update feed lags behind, returns a broken URL, and publishes no SHA-256 — so neither the website nor the feed gives you a usable latest Linux installer. This script derives the real URL and verifies it before downloading.
